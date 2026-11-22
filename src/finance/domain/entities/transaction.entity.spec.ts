@@ -116,7 +116,7 @@ describe('Transaction – factories', () => {
         const t = Transaction.openingBalance('o', base, now);
 
         expect(t.isOpeningBalance()).toBe(true);
-        expect(t.description).toBe('Opening balance');
+        expect(t.description).toBe('Saldo inicial');
         expect(t.date.getTime()).toBe(now.getTime());
         expect(t.createdAt.getTime()).toBe(now.getTime());
     });
@@ -132,7 +132,7 @@ describe('Transaction – factories', () => {
         expect(out.isTransfer()).toBe(true);
         expect(out.direction).toBe(ETransactionDirection.OUT);
         expect(into.direction).toBe(ETransactionDirection.IN);
-        expect(out.description).toBe('Transfer');
+        expect(out.description).toBe('Transferência');
         expect(out.calculateBalanceImpact().effect).toBe('DEBIT');
         expect(into.calculateBalanceImpact().effect).toBe('CREDIT');
     });

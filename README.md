@@ -701,6 +701,31 @@ http://localhost:3000
 
 ---
 
+## Usuário de demonstração
+
+O script `scripts/seed-demo.mjs` cria um usuário com seis meses de uso para ver o app com dados reais:
+
+| | |
+|---|---|
+| E-mail | `kakeibo@gmail.com` |
+| Senha | `kakeibo` |
+| Plano | Pro |
+
+```bash
+npm run seed:demo              # cria (aborta se já existir)
+npm run seed:demo -- --reset   # apaga o usuário de demonstração e cria de novo
+```
+
+Com Docker: `docker compose exec <serviço-da-api> npm run seed:demo` (dentro do contêiner o `DB_URL` e a API já estão certos). Fora dele, `API_URL` (padrão `http://localhost:3000`) e `SEED_DB_URL` (banco acessível da sua máquina, como `postgresql://postgres:postgres@localhost:5432/kakeibo`) ajustam os endereços.
+
+**O que ele cria:** 4 carteiras, 5 categorias próprias além das padrão, cerca de 250 transações (receitas, despesas fixas, dia a dia, em carteiras diferentes), transferências concluídas e duas revertidas, e 7 metas: 2 concluídas, 2 em andamento (uma com aporte estornado), 1 vencendo em 3 dias, 1 cancelada e 1 expirada. Deixa também notificações de meta alcançada, uma lida e outra não.
+
+**Como funciona:** quase tudo passa pela própria API, então as regras de negócio valem. O que ela não permite é ajustado direto no banco, só para esse usuário: a senha `kakeibo` (o cadastro exige 8 caracteres), as datas antigas de transferências, aportes e carteiras (a API grava "agora") e a meta expirada. Sem acesso ao banco o script ainda roda, mas a senha fica `kakeibo123` e esses ajustes são pulados.
+
+> Não use em produção aberta: a senha é pública.
+
+---
+
 ## Ferramentas de desenvolvimento
 
 Durante a execução do ambiente Docker, as seguintes ferramentas podem ser utilizadas:
@@ -778,6 +803,18 @@ O plano fica no usuário (`GET /users/me` devolve `plan` e `features`) e as rest
 - O mapa de funcionalidades por plano está em `src/shared/plans/plan-features.ts`.
 - As rotas restritas usam `@RequiresFeature(EFeature.X)` e respondem **403** com o código `FEATURE_NOT_AVAILABLE_IN_PLAN`.
 - `PATCH /users/me/plan` troca o plano (provisório, sem cobrança). Rebaixar não apaga dados, só bloqueia as rotas.
+- Tutoriais do front (um por tela): `GET /users/me` devolve `seenTutorials` (ids já vistos: `dashboard`, `wallets`, `transactions`, `transfers`, `goals`, `goal`, `notifications`, `plans`, `profile`). `PATCH /users/me/tutorials` com `{ "tutorial": "<id>" }` marca um como visto (idempotente) e `DELETE /users/me/tutorials` zera todos. Vale em qualquer navegador. A coluna `seenTutorials` (jsonb, padrão `[]`) é criada pelo `synchronize`.
 # kakeibo-api-pds
 # kakeibo-api-pds
 # kakeibo-api-pds
+
+## Cookie de sessão (SameSite)
+
+O login grava o cookie `session` (`httpOnly`). Os atributos vêm do ambiente:
+
+| Variável | Padrão | Uso |
+|---|---|---|
+| `COOKIE_SAMESITE` | `lax` | `none` só se o front chamar a API de outro domínio (sujeito ao bloqueio de cookie de terceiros) |
+| `COOKIE_SECURE` | `true` | `false` apenas em `http://localhost` |
+
+O front em produção chama a API pelo proxy da Vercel (`/api/*`), então o cookie é first-party e `lax` funciona em todos os navegadores. Veja o README do front.

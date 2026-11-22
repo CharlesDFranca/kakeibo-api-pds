@@ -100,7 +100,7 @@ export class Transaction extends BaseEntity<TransactionProps> {
         return new Transaction(
             id,
             {
-                description: 'Opening balance',
+                description: 'Saldo inicial',
                 amount: data.amount,
                 type: new TransactionType(ETransactionType.OPENING_BALANCE),
                 date: now,
@@ -140,7 +140,7 @@ export class Transaction extends BaseEntity<TransactionProps> {
         return new Transaction(
             id,
             {
-                description: data.description ?? 'Transfer',
+                description: data.description ?? 'Transferência',
                 amount: data.amount,
                 type: new TransactionType(ETransactionType.TRANSFER),
                 direction,

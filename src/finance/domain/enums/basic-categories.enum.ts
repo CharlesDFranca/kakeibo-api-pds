@@ -1,11 +1,12 @@
+/** Categorias criadas para todo novo usuário (ele pode renomeá-las). */
 export enum BasicCategories {
-    FOOD = 'Food',
-    TRANSPORTATION = 'Transportation',
-    HOUSING = 'Housing',
-    HEALTH = 'Health',
-    EDUCATION = 'Education',
-    ENTERTAINMENT = 'Entertainment',
-    SHOPPING = 'Shopping',
-    BILLS = 'Bills',
-    OTHER = 'Other',
+    FOOD = 'Alimentação',
+    TRANSPORTATION = 'Transporte',
+    HOUSING = 'Moradia',
+    HEALTH = 'Saúde',
+    EDUCATION = 'Educação',
+    ENTERTAINMENT = 'Lazer',
+    SHOPPING = 'Compras',
+    BILLS = 'Contas',
+    OTHER = 'Outros',
 }
