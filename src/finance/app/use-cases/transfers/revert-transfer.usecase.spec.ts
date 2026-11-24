@@ -1,8 +1,7 @@
 import {
     InMemoryFinanceUnitOfWork,
     SequentialIdGenerator,
-    makeCategory,
-    makeWallet,
+    FinanceFixtures,
 } from '../../../testing/in-memory-finance';
 import { TransferFundsUseCase } from './transfer-funds.usecase';
 import { RevertTransferUseCase } from './revert-transfer.usecase';
@@ -24,10 +23,10 @@ describe('RevertTransferUseCase', () => {
         transferFunds = new TransferFundsUseCase(ids, uow);
         revert = new RevertTransferUseCase(ids, uow);
 
-        await uow.wallets.create(makeWallet('w-a', '100.00'));
-        await uow.wallets.create(makeWallet('w-b', '0.00'));
+        await uow.wallets.create(FinanceFixtures.makeWallet('w-a', '100.00'));
+        await uow.wallets.create(FinanceFixtures.makeWallet('w-b', '0.00'));
         await uow.categories.create(
-            makeCategory('cat-transfer', 'transfer', { isSystem: true }),
+            FinanceFixtures.makeCategory('cat-transfer', 'transfer', { isSystem: true }),
         );
 
         ({ id: transferId } = await transferFunds.execute({

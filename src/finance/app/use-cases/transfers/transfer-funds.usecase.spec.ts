@@ -1,8 +1,7 @@
 import {
     InMemoryFinanceUnitOfWork,
     SequentialIdGenerator,
-    makeCategory,
-    makeWallet,
+    FinanceFixtures,
 } from '../../../testing/in-memory-finance';
 import { TransferFundsUseCase } from './transfer-funds.usecase';
 import { ETransactionDirection } from '@/finance/domain/enums/transaction-direction.enum';
@@ -19,10 +18,10 @@ describe('TransferFundsUseCase', () => {
         uow = new InMemoryFinanceUnitOfWork();
         useCase = new TransferFundsUseCase(new SequentialIdGenerator(), uow);
 
-        await uow.wallets.create(makeWallet('w-b', '100.00'));
-        await uow.wallets.create(makeWallet('w-a', '5.00'));
+        await uow.wallets.create(FinanceFixtures.makeWallet('w-b', '100.00'));
+        await uow.wallets.create(FinanceFixtures.makeWallet('w-a', '5.00'));
         await uow.categories.create(
-            makeCategory('cat-transfer', 'transfer', { isSystem: true }),
+            FinanceFixtures.makeCategory('cat-transfer', 'transfer', { isSystem: true }),
         );
     });
 

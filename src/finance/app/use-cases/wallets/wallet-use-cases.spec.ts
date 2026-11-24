@@ -1,8 +1,7 @@
 import {
     InMemoryFinanceUnitOfWork,
     SequentialIdGenerator,
-    makeCategory,
-    makeWallet,
+    FinanceFixtures,
 } from '../../../testing/in-memory-finance';
 import { CreateWalletUseCase } from './create-wallet.usecase';
 import { RenameWalletUseCase } from './rename-wallet.usecase';
@@ -23,7 +22,7 @@ describe('CreateWalletUseCase (US01)', () => {
         uow = new InMemoryFinanceUnitOfWork();
         useCase = new CreateWalletUseCase(new SequentialIdGenerator(), uow);
         await uow.categories.create(
-            makeCategory('cat-opening', 'opening balance', { isSystem: true }),
+            FinanceFixtures.makeCategory('cat-opening', 'opening balance', { isSystem: true }),
         );
     });
 
@@ -72,7 +71,7 @@ describe('CreateWalletUseCase (US01)', () => {
         ).rejects.toThrow(WalletAlreadyExistsError);
 
         await uow.categories.create(
-            makeCategory('cat-opening-2', 'opening balance', {
+            FinanceFixtures.makeCategory('cat-opening-2', 'opening balance', {
                 isSystem: true,
                 userId: 'user-2',
             }),
@@ -101,8 +100,8 @@ describe('RenameWalletUseCase (US03)', () => {
     beforeEach(async () => {
         uow = new InMemoryFinanceUnitOfWork();
         useCase = new RenameWalletUseCase(uow.wallets);
-        await uow.wallets.create(makeWallet('w1', '10.00'));
-        await uow.wallets.create(makeWallet('w2', '10.00'));
+        await uow.wallets.create(FinanceFixtures.makeWallet('w1', '10.00'));
+        await uow.wallets.create(FinanceFixtures.makeWallet('w2', '10.00'));
     });
 
     it('renomeia a carteira', async () => {
@@ -144,7 +143,7 @@ describe('DeleteWalletUseCase (US04 / RN06)', () => {
                 return Promise.resolve();
             },
         });
-        await uow.wallets.create(makeWallet('w1', '10.00'));
+        await uow.wallets.create(FinanceFixtures.makeWallet('w1', '10.00'));
     });
 
     it('exclui a carteira', async () => {

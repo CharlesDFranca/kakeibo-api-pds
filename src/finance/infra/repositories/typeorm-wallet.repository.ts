@@ -5,7 +5,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { FindOneOptions, Repository } from 'typeorm';
 import { TypeOrmWalletMapper } from '../mappers/typeorm-wallet.mapper';
 import { WalletEntity } from '@/finance/infra/entities/typeorm-wallet.entity';
-import { normalizeName } from '@/shared/utils/normalize-name';
+import { NameNormalizer } from '@/shared/utils/normalize-name';
 
 @Injectable()
 export class TypeOrmWalletRepository implements IWalletRepository {
@@ -28,7 +28,7 @@ export class TypeOrmWalletRepository implements IWalletRepository {
         userId: string,
         name: string,
     ): Promise<Wallet | null> {
-        const normalizedName = normalizeName(name);
+        const normalizedName = NameNormalizer.normalize(name);
 
         const wallet = await this.walletRepository.findOne({
             where: { userId, normalizedName },

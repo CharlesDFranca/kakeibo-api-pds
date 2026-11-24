@@ -4,7 +4,7 @@ import { IBaseUseCase } from '@/shared/app/contracts/base-usecase.contract';
 import { Injectable, Inject } from '@nestjs/common';
 import { EPlan } from '@/shared/plans/plan.enum';
 import { EFeature } from '@/shared/plans/feature.enum';
-import { featuresOf } from '@/shared/plans/plan-features';
+import { PlanFeatures } from '@/shared/plans/plan-features';
 import { UserNotFoundError } from '../../errors/user-not-found.error';
 
 type FindUserByIdInput = {
@@ -40,7 +40,7 @@ export class FindUserByIdUseCase implements IBaseUseCase<
             name: user.name.value,
             username: user.username.value,
             plan: user.plan,
-            features: featuresOf(user.plan),
+            features: PlanFeatures.of(user.plan),
             seenTutorials: user.seenTutorials,
         };
     }

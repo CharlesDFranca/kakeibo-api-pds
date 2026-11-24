@@ -7,7 +7,7 @@ import { CORE_TOKENS } from '@/core/core.tokens';
 import { Transfer } from '@/finance/domain/entities/transfer.entity';
 import { Money } from '@/shared/domain/value-objects/money.vo';
 import { Transaction } from '@/finance/domain/entities/transaction.entity';
-import { lockUserWalletPair } from '../../services/wallet-locking';
+import { WalletLocker } from '../../services/wallet-locking';
 import { CategoryNotFoundError } from '../../errors/category-not-found.error';
 import { CannotTransferToSameWalletError } from '@/finance/domain/errors/cannot-transfer-to-same-wallet.error';
 import { ETransferStatus } from '@/finance/domain/enums/transfer-status.enum';
@@ -47,7 +47,7 @@ export class TransferFundsUseCase implements IBaseUseCase<
                 this.financeUow.getTransactionRepository();
 
             // Bloqueia as duas carteiras em ordem fixa (RN08 / RN10 / RNF02).
-            const [sourceWallet, destinationWallet] = await lockUserWalletPair(
+            const [sourceWallet, destinationWallet] = await WalletLocker.lockPair(
                 walletRepository,
                 input.userId,
                 input.sourceWalletId,

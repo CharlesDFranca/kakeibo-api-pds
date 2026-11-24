@@ -3,7 +3,7 @@ import { Money } from '@/shared/domain/value-objects/money.vo';
 
 import { GoalDeadline } from '../value-objects/goal-deadline.vo';
 import { GoalStatus } from '../value-objects/goal-status.vo';
-import { goalStateFor, type GoalContext, type GoalState } from './goal-state';
+import { GoalStateFactory, type GoalContext, type GoalState } from './goal-state';
 import { EGoalStatus } from '../enums/goal-status.enum';
 import { Name } from '@/shared/domain/value-objects/name.vo';
 import { GoalCurrentAmountCannotExceedTargetError } from '../errors/goal-current-amount-cannot-exceed-target-error';
@@ -135,7 +135,7 @@ export class Goal extends BaseEntity<GoalProps> {
 
     /** Estado derivado do status persistido. */
     private get state(): GoalState {
-        return goalStateFor(this.props.status.value);
+        return GoalStateFactory.fromStatus(this.props.status.value);
     }
 
     private transitionTo(status: EGoalStatus): void {

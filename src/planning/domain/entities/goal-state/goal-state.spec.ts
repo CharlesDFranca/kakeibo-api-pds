@@ -4,7 +4,7 @@ import { Name } from '@/shared/domain/value-objects/name.vo';
 import { GoalStatus } from '../../value-objects/goal-status.vo';
 import { GoalDeadline } from '../../value-objects/goal-deadline.vo';
 import { EGoalStatus } from '../../enums/goal-status.enum';
-import { goalStateFor } from './index';
+import { GoalStateFactory } from './index';
 import { InProgressGoalState } from './in-progress.state';
 import { CompletedGoalState } from './completed.state';
 import { ExpiredGoalState } from './expired.state';
@@ -47,12 +47,12 @@ function goal(
     );
 }
 
-describe('goalStateFor', () => {
+describe('GoalStateFactory', () => {
     it('cada status persistido corresponde a um estado', () => {
-        expect(goalStateFor(EGoalStatus.IN_PROGRESS) instanceof InProgressGoalState).toBe(true);
-        expect(goalStateFor(EGoalStatus.COMPLETED) instanceof CompletedGoalState).toBe(true);
-        expect(goalStateFor(EGoalStatus.EXPIRED) instanceof ExpiredGoalState).toBe(true);
-        expect(goalStateFor(EGoalStatus.CANCELLED) instanceof CancelledGoalState).toBe(true);
+        expect(GoalStateFactory.fromStatus(EGoalStatus.IN_PROGRESS) instanceof InProgressGoalState).toBe(true);
+        expect(GoalStateFactory.fromStatus(EGoalStatus.COMPLETED) instanceof CompletedGoalState).toBe(true);
+        expect(GoalStateFactory.fromStatus(EGoalStatus.EXPIRED) instanceof ExpiredGoalState).toBe(true);
+        expect(GoalStateFactory.fromStatus(EGoalStatus.CANCELLED) instanceof CancelledGoalState).toBe(true);
     });
 });
 

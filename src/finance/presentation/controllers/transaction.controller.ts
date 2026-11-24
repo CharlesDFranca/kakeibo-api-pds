@@ -15,10 +15,7 @@ import {
     Post,
     Query,
 } from '@nestjs/common';
-import {
-    parseRangeEnd,
-    parseRangeStart,
-} from '@/shared/utils/date-range';
+import { DateRange } from '@/shared/utils/date-range';
 import { CreateTransactionDto } from '../dtos/create-transaction.dto';
 import { ListTransactionsDto } from '../dtos/list-transaction.dto';
 
@@ -61,10 +58,10 @@ export class TransactionController {
                 categoryIds: query.categoryIds,
                 walletIds: query.walletIds,
                 startDate: query.startDate
-                    ? parseRangeStart(query.startDate)
+                    ? DateRange.parseStart(query.startDate)
                     : undefined,
                 endDate: query.endDate
-                    ? parseRangeEnd(query.endDate)
+                    ? DateRange.parseEnd(query.endDate)
                     : undefined,
                 type: query.type,
             },

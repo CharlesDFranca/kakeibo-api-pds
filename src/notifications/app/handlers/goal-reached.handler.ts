@@ -14,13 +14,21 @@ export class GoalReachedHandler {
 
     constructor(private readonly createNotification: CreateNotificationUseCase) {}
 
+    /** Valor em reais no formato brasileiro (ex.: R$ 6.500,00). */
+    private formatBrl(value: string | number): string {
+        return Number(value).toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL',
+        });
+    }
+
     @OnEvent(GOAL_REACHED_EVENT)
     async handle(event: GoalReachedEvent): Promise<void> {
         await this.createNotification.execute({
             userId: event.userId,
             type: ENotificationType.GOAL_REACHED,
             title: 'Meta atingida!',
-            message: `Você atingiu a meta "${event.goalName}" (R$ ${event.targetAmount}).`,
+            message: `Você atingiu a meta "${event.goalName}" (${this.formatBrl(event.targetAmount)}).`,
         });
 
         this.logger.log(`Notificação criada para a meta ${event.goalId}`);
