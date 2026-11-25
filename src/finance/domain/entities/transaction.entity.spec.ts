@@ -3,7 +3,9 @@ import { Transaction } from './transaction.entity';
 import { TransactionType } from '../value-objects/transaction-type.vo';
 import { ETransactionType } from '../enums/transaction-type.enum';
 import { ETransactionDirection } from '../enums/transaction-direction.enum';
-import { makeWallet } from '../../testing/in-memory-finance';
+import {
+    FinanceFixtures,
+} from '../../testing/in-memory-finance';
 import { InsufficientWalletBalanceError } from '../errors/insufficient-wallet-balance.error';
 import { TransactionCannotBeDeletedError } from '../errors/transaction-cannot-be-deleted.error';
 import { TransactionTypeNotAllowedError } from '../errors/transaction-type-not-allowed.error';
@@ -56,7 +58,7 @@ describe('Transaction.calculateBalanceImpact (US18)', () => {
 
 describe('Wallet – ajuste de saldo na exclusão (US18)', () => {
     it('excluir despesa devolve o valor; excluir receita retira', () => {
-        const wallet = makeWallet('w1', '100.00');
+        const wallet = FinanceFixtures.makeWallet('w1', '100.00');
 
         wallet.adjustBalanceForDeletionOf(tx(ETransactionType.EXPENSE));
         expect(wallet.balance.amount).toBe('125.00');
@@ -66,7 +68,7 @@ describe('Wallet – ajuste de saldo na exclusão (US18)', () => {
     });
 
     it('validarAjusteSaldo recusa exclusão que deixaria o saldo negativo (RN15)', () => {
-        const wallet = makeWallet('w1', '10.00');
+        const wallet = FinanceFixtures.makeWallet('w1', '10.00');
 
         expect(() =>
             wallet.validateBalanceAdjustmentForDeletionOf(tx(ETransactionType.INCOME)),
@@ -74,7 +76,7 @@ describe('Wallet – ajuste de saldo na exclusão (US18)', () => {
     });
 
     it('não ajusta saldo para movimentações sem efeito calculável', () => {
-        const wallet = makeWallet('w1', '10.00');
+        const wallet = FinanceFixtures.makeWallet('w1', '10.00');
 
         expect(() =>
             wallet.adjustBalanceForDeletionOf(tx(ETransactionType.ADJUSTMENT)),

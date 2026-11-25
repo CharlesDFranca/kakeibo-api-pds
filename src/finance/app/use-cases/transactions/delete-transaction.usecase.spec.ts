@@ -1,6 +1,6 @@
 import {
     InMemoryFinanceUnitOfWork,
-    makeWallet,
+    FinanceFixtures,
 } from '../../../testing/in-memory-finance';
 import { DeleteTransactionUseCase } from './delete-transaction.usecase';
 import { Transaction } from '@/finance/domain/entities/transaction.entity';
@@ -50,7 +50,7 @@ describe('DeleteTransactionUseCase', () => {
 
         useCase = new DeleteTransactionUseCase(uow, fundsAllocation);
 
-        await uow.wallets.create(makeWallet('w1', '100.00'));
+        await uow.wallets.create(FinanceFixtures.makeWallet('w1', '100.00'));
     });
 
     it('excluir uma despesa devolve o valor à carteira', async () => {

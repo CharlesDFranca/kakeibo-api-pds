@@ -1,8 +1,7 @@
 import {
     InMemoryFinanceUnitOfWork,
     SequentialIdGenerator,
-    makeCategory,
-    makeWallet,
+    FinanceFixtures,
 } from '../../../testing/in-memory-finance';
 import { RegisterTransactionUseCase } from './register-transaction.usecase';
 import { ETransactionType } from '@/finance/domain/enums/transaction-type.enum';
@@ -34,13 +33,13 @@ describe('RegisterTransactionUseCase', () => {
             bus,
         );
 
-        await uow.wallets.create(makeWallet('w1', '100.00'));
-        await uow.categories.create(makeCategory('c1', 'Food'));
+        await uow.wallets.create(FinanceFixtures.makeWallet('w1', '100.00'));
+        await uow.categories.create(FinanceFixtures.makeCategory('c1', 'Food'));
         await uow.categories.create(
-            makeCategory('c-sys', 'transfer', { isSystem: true }),
+            FinanceFixtures.makeCategory('c-sys', 'transfer', { isSystem: true }),
         );
         await uow.categories.create(
-            makeCategory('c-off', 'Antiga', { isActive: false }),
+            FinanceFixtures.makeCategory('c-off', 'Antiga', { isActive: false }),
         );
     });
 

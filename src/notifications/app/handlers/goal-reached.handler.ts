@@ -20,7 +20,17 @@ function formatBrl(value: string | number): string {
 export class GoalReachedHandler {
     private readonly logger = new Logger(GoalReachedHandler.name);
 
-    constructor(private readonly createNotification: CreateNotificationUseCase) {}
+    constructor(
+        private readonly createNotification: CreateNotificationUseCase,
+    ) {}
+
+    /** Valor em reais no formato brasileiro (ex.: R$ 6.500,00). */
+    private formatBrl(value: string | number): string {
+        return Number(value).toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL',
+        });
+    }
 
     @OnEvent(GOAL_REACHED_EVENT)
     async handle(event: GoalReachedEvent): Promise<void> {

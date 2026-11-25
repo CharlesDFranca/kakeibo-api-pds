@@ -1,7 +1,7 @@
 import {
     InMemoryFinanceUnitOfWork,
     SequentialIdGenerator,
-    makeCategory,
+    FinanceFixtures,
 } from '../../../testing/in-memory-finance';
 import { CreateCategoryUseCase } from './create-category.usecase';
 import { RenameCategoryUseCase } from './rename-category.usecase';
@@ -30,9 +30,9 @@ describe('Categorias (US05 / US06 / RN05)', () => {
         hasTransactions = false;
         uow = new InMemoryFinanceUnitOfWork();
         await uow.categories.create(
-            makeCategory('sys', 'transfer', { isSystem: true }),
+            FinanceFixtures.makeCategory('sys', 'transfer', { isSystem: true }),
         );
-        await uow.categories.create(makeCategory('c1', 'Mercado'));
+        await uow.categories.create(FinanceFixtures.makeCategory('c1', 'Mercado'));
     });
 
     it('cria uma categoria personalizada e ela aparece na listagem', async () => {
@@ -44,7 +44,7 @@ describe('Categorias (US05 / US06 / RN05)', () => {
     });
 
     it('a listagem traz só categorias ativas e que não são de sistema', async () => {
-        await uow.categories.create(makeCategory('off', 'Antiga', { isActive: false }));
+        await uow.categories.create(FinanceFixtures.makeCategory('off', 'Antiga', { isActive: false }));
 
         const names = (await list().execute({ userId: 'user-1' })).map((c) => c.name);
         expect(names).toEqual(['Mercado']);
@@ -55,7 +55,7 @@ describe('Categorias (US05 / US06 / RN05)', () => {
             create().execute({ userId: 'user-1', name: 'Mercado' }),
         ).rejects.toThrow(CategoryAlreadyExistsError);
 
-        await uow.categories.create(makeCategory('off', 'Antiga', { isActive: false }));
+        await uow.categories.create(FinanceFixtures.makeCategory('off', 'Antiga', { isActive: false }));
         const { id } = await create().execute({ userId: 'user-1', name: 'Antiga' });
 
         expect(id).toBe('off');
@@ -66,7 +66,7 @@ describe('Categorias (US05 / US06 / RN05)', () => {
         await rename().execute({ userId: 'user-1', categoryId: 'c1', name: 'Supermercado' });
         expect(uow.categories.categories.get('c1')?.name.value).toBe('Supermercado');
 
-        await uow.categories.create(makeCategory('c2', 'Lazer'));
+        await uow.categories.create(FinanceFixtures.makeCategory('c2', 'Lazer'));
         await expect(
             rename().execute({ userId: 'user-1', categoryId: 'c2', name: 'Supermercado' }),
         ).rejects.toThrow(CategoryAlreadyExistsError);

@@ -1,8 +1,7 @@
 import {
     InMemoryFinanceUnitOfWork,
     SequentialIdGenerator,
-    makeCategory,
-    makeWallet,
+    FinanceFixtures,
 } from '../../testing/in-memory-finance';
 import { FinanceFacadeService } from './finance-facade.service';
 import { Money } from '@/shared/domain/value-objects/money.vo';
@@ -17,9 +16,9 @@ describe('FinanceFacadeService (movimentações de meta)', () => {
         uow = new InMemoryFinanceUnitOfWork();
         facade = new FinanceFacadeService(uow, new SequentialIdGenerator());
 
-        await uow.wallets.create(makeWallet('w-1', '50.00'));
+        await uow.wallets.create(FinanceFixtures.makeWallet('w-1', '50.00'));
         await uow.categories.create(
-            makeCategory('cat-transfer', 'transfer', { isSystem: true }),
+            FinanceFixtures.makeCategory('cat-transfer', 'transfer', { isSystem: true }),
         );
     });
 

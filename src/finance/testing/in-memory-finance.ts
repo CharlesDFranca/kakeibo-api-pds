@@ -234,39 +234,38 @@ export class InMemoryFinanceUnitOfWork implements IFinanceUnitOfWork {
     }
 }
 
-export function makeWallet(
-    id: string,
-    balance: string,
-    userId = 'user-1',
-): Wallet {
-    const now = new Date();
-    return new Wallet(
-        id,
-        {
-            userId,
-            name: new Name(`Carteira ${id}`),
-            balance: Money.fromAmount(balance),
-        },
-        now,
-        now,
-    );
-}
+/** Fábrica de entidades prontas para os testes. */
+export class FinanceFixtures {
+    static makeWallet(id: string, balance: string, userId = 'user-1'): Wallet {
+        const now = new Date();
+        return new Wallet(
+            id,
+            {
+                userId,
+                name: new Name(`Carteira ${id}`),
+                balance: Money.fromAmount(balance),
+            },
+            now,
+            now,
+        );
+    }
 
-export function makeCategory(
-    id: string,
-    name: string,
-    options: { isSystem?: boolean; isActive?: boolean; userId?: string } = {},
-): Category {
-    const now = new Date();
-    return new Category(
-        id,
-        {
-            userId: options.userId ?? 'user-1',
-            name: new Name(name),
-            isSystem: options.isSystem ?? false,
-            isActive: options.isActive ?? true,
-        },
-        now,
-        now,
-    );
+    static makeCategory(
+        id: string,
+        name: string,
+        options: { isSystem?: boolean; isActive?: boolean; userId?: string } = {},
+    ): Category {
+        const now = new Date();
+        return new Category(
+            id,
+            {
+                userId: options.userId ?? 'user-1',
+                name: new Name(name),
+                isSystem: options.isSystem ?? false,
+                isActive: options.isActive ?? true,
+            },
+            now,
+            now,
+        );
+    }
 }

@@ -9,7 +9,7 @@ import {
 import type { IFinanceDashboardQuery } from '../../contracts/finance-dashboard-query.interface';
 import { EPlan } from '@/shared/plans/plan.enum';
 import { EFeature } from '@/shared/plans/feature.enum';
-import { planAllows } from '@/shared/plans/plan-features';
+import { PlanFeatures } from '@/shared/plans/plan-features';
 import { InvalidDateRangeError } from '@/finance/app/errors/invalid-date-range.error';
 
 type GetFinanceDashboardInput = {
@@ -66,7 +66,7 @@ export class GetFinanceDashboardUseCase {
                 filters,
             ),
             // Análise de despesas por categoria: Plus e Pro (Tabela 28)
-            planAllows(input.plan, EFeature.CATEGORY_ANALYSIS)
+            PlanFeatures.allows(input.plan, EFeature.CATEGORY_ANALYSIS)
                 ? this.financeDashboardQuery.getExpensesByCategory(
                       input.userId,
                       filters,

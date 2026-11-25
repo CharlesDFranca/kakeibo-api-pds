@@ -19,14 +19,18 @@ export type NotificationOutput = {
     createdAt: Date;
 };
 
-const toOutput = (n: Notification): NotificationOutput => ({
-    id: n.id,
-    type: n.type,
-    title: n.title,
-    message: n.message,
-    read: n.isRead(),
-    createdAt: n.createdAt,
-});
+class NotificationOutputMapper {
+    static toOutput(n: Notification): NotificationOutput {
+        return {
+            id: n.id,
+            type: n.type,
+            title: n.title,
+            message: n.message,
+            read: n.isRead(),
+            createdAt: n.createdAt,
+        };
+    }
+}
 
 @Injectable()
 export class CreateNotificationUseCase implements IBaseUseCase<
@@ -76,7 +80,7 @@ export class ListNotificationsUseCase implements IBaseUseCase<
             unreadOnly: input.unreadOnly ?? false,
         });
 
-        return list.map(toOutput);
+        return list.map((n) => NotificationOutputMapper.toOutput(n));
     }
 }
 

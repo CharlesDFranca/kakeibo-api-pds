@@ -8,7 +8,7 @@ import { Transfer } from '@/finance/domain/entities/transfer.entity';
 import { Money } from '@/shared/domain/value-objects/money.vo';
 import { Transaction } from '@/finance/domain/entities/transaction.entity';
 import { CategoryNotFoundError } from '../../errors/category-not-found.error';
-import { lockUserWalletPair } from '../../services/wallet-locking';
+import { WalletLocker } from '../../services/wallet-locking';
 import { TransferNotFoundError } from '../../errors/transfer-not-found.error';
 import { TransferCannotBeRevertedError } from '@/finance/domain/errors/transfer-cannot-be-reverted.error';
 import { SystemCategory } from '@/finance/domain/enums/system-categories.enum';
@@ -50,7 +50,7 @@ export class RevertTransferUseCase implements IBaseUseCase<
             // Bloqueia as duas carteiras (em ordem fixa, sem deadlock) antes de
             // validar o estado da transferência (RN08 / RNF02).
             // No estorno o valor volta da carteira de destino para a de origem.
-            const [sourceWallet, destinationWallet] = await lockUserWalletPair(
+            const [sourceWallet, destinationWallet] = await WalletLocker.lockPair(
                 walletRepository,
                 input.userId,
                 found.destinationWalletId,

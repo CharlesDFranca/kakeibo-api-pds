@@ -4,28 +4,7 @@ import { IsNull, Repository } from 'typeorm';
 import { Notification } from '@/notifications/domain/entities/notification.entity';
 import type { INotificationRepository } from '@/notifications/domain/repositories/notification-repository.interface';
 import { NotificationEntity } from '../entities/typeorm-notification.entity';
-
-const toDomain = (e: NotificationEntity): Notification =>
-    new Notification(e.id, {
-        userId: e.userId,
-        type: e.type,
-        title: e.title,
-        message: e.message,
-        readAt: e.readAt,
-        createdAt: e.createdAt,
-    });
-
-const toPersistence = (n: Notification): NotificationEntity => {
-    const e = new NotificationEntity();
-    e.id = n.id;
-    e.userId = n.userId;
-    e.type = n.type;
-    e.title = n.title;
-    e.message = n.message;
-    e.readAt = n.readAt;
-    e.createdAt = n.createdAt;
-    return e;
-};
+import { TypeOrmNotificationMapper } from '../mappers/typeorm-notification.mapper';
 
 @Injectable()
 export class TypeOrmNotificationRepository implements INotificationRepository {
@@ -35,11 +14,11 @@ export class TypeOrmNotificationRepository implements INotificationRepository {
     ) {}
 
     async create(notification: Notification): Promise<void> {
-        await this.repository.save(toPersistence(notification));
+        await this.repository.save(TypeOrmNotificationMapper.toPersistence(notification));
     }
 
     async update(notification: Notification): Promise<void> {
-        await this.repository.save(toPersistence(notification));
+        await this.repository.save(TypeOrmNotificationMapper.toPersistence(notification));
     }
 
     async findAllForUser(
@@ -54,7 +33,7 @@ export class TypeOrmNotificationRepository implements INotificationRepository {
             order: { createdAt: 'DESC' },
         });
 
-        return rows.map(toDomain);
+        return rows.map((row) => TypeOrmNotificationMapper.toDomain(row));
     }
 
     async findUserNotificationById(
@@ -63,6 +42,6 @@ export class TypeOrmNotificationRepository implements INotificationRepository {
     ): Promise<Notification | null> {
         const row = await this.repository.findOne({ where: { id, userId } });
 
-        return row ? toDomain(row) : null;
+        return row ? TypeOrmNotificationMapper.toDomain(row) : null;
     }
 }
