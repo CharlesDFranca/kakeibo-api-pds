@@ -473,7 +473,7 @@ O chamador declara a intenção; descrição padrão, tipo, sentido e regras de 
 
 O comportamento da meta (`Goal`) depende do status. Em vez de `if` por status dentro da entidade, cada status tem uma classe de estado em `planning/domain/entities/goal-state/`: `InProgressGoalState`, `CompletedGoalState`, `ExpiredGoalState` e `CancelledGoalState`. Cada uma decide, para aporte, retirada, conclusão, expiração, reativação, cancelamento e edição, se aceita, ignora ou lança o erro de domínio.
 
-- O banco continua guardando só o enum `EGoalStatus`; o estado é derivado dele (`goalStateFor`). Não houve mudança de schema nem de mapper.
+- O banco continua guardando só o enum `EGoalStatus`; o estado é derivado dele (`GoalStateFactory.goalStateFor`). Não houve mudança de schema nem de mapper.
 - Os estados não guardam dados (uma instância de cada) e acessam a meta só pelo contrato `GoalContext`, sem conhecer as props internas.
 - A API pública de `Goal` não mudou.
 
@@ -702,11 +702,11 @@ http://localhost:3000
 
 O script `scripts/seed-demo.mjs` cria um usuário com seis meses de uso para ver o app com dados reais:
 
-| | |
-|---|---|
+|        |                     |
+| ------ | ------------------- |
 | E-mail | `kakeibo@gmail.com` |
-| Senha | `kakeibo` |
-| Plano | Pro |
+| Senha  | `kakeibo`           |
+| Plano  | Pro                 |
 
 ```bash
 npm run seed:demo              # cria (aborta se já existir)
@@ -801,30 +801,14 @@ O plano fica no usuário (`GET /users/me` devolve `plan` e `features`) e as rest
 - As rotas restritas usam `@RequiresFeature(EFeature.X)` e respondem **403** com o código `FEATURE_NOT_AVAILABLE_IN_PLAN`.
 - `PATCH /users/me/plan` troca o plano (provisório, sem cobrança). Rebaixar não apaga dados, só bloqueia as rotas.
 - Tutoriais do front (um por tela): `GET /users/me` devolve `seenTutorials` (ids já vistos: `dashboard`, `wallets`, `transactions`, `transfers`, `goals`, `goal`, `notifications`, `plans`, `profile`). `PATCH /users/me/tutorials` com `{ "tutorial": "<id>" }` marca um como visto (idempotente) e `DELETE /users/me/tutorials` zera todos. Vale em qualquer navegador. A coluna `seenTutorials` (jsonb, padrão `[]`) é criada pelo `synchronize`.
-<<<<<<< HEAD
-=======
-
->>>>>>> 40e53b86e95a41db78edb5fa0d670f6a9cbc4bcd
-# kakeibo-api-pds
-
-# kakeibo-api-pds
-
-# kakeibo-api-pds
 
 ## Cookie de sessão (SameSite)
 
 O login grava o cookie `session` (`httpOnly`). Os atributos vêm do ambiente:
 
-<<<<<<< HEAD
-| Variável | Padrão | Uso |
-|---|---|---|
-| `COOKIE_SAMESITE` | `lax` | `none` só se o front chamar a API de outro domínio (sujeito ao bloqueio de cookie de terceiros) |
-| `COOKIE_SECURE` | `true` | `false` apenas em `http://localhost` |
-=======
 | Variável          | Padrão | Uso                                                                                             |
 | ----------------- | ------ | ----------------------------------------------------------------------------------------------- |
 | `COOKIE_SAMESITE` | `lax`  | `none` só se o front chamar a API de outro domínio (sujeito ao bloqueio de cookie de terceiros) |
 | `COOKIE_SECURE`   | `true` | `false` apenas em `http://localhost`                                                            |
->>>>>>> 40e53b86e95a41db78edb5fa0d670f6a9cbc4bcd
 
 O front em produção chama a API pelo proxy da Vercel (`/api/*`), então o cookie é first-party e `lax` funciona em todos os navegadores. Veja o README do front.

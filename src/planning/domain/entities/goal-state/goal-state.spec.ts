@@ -4,7 +4,7 @@ import { Name } from '@/shared/domain/value-objects/name.vo';
 import { GoalStatus } from '../../value-objects/goal-status.vo';
 import { GoalDeadline } from '../../value-objects/goal-deadline.vo';
 import { EGoalStatus } from '../../enums/goal-status.enum';
-import { goalStateFor } from './index';
+import { GoalStateFactory } from './index';
 import { InProgressGoalState } from './in-progress.state';
 import { CompletedGoalState } from './completed.state';
 import { ExpiredGoalState } from './expired.state';
@@ -31,7 +31,12 @@ function goal(
     const deadline =
         kind === 'none'
             ? undefined
-            : new GoalDeadline(new Date(created.getTime() + (kind === 'past' ? 2 : 20) * DAY), created);
+            : new GoalDeadline(
+                  new Date(
+                      created.getTime() + (kind === 'past' ? 2 : 20) * DAY,
+                  ),
+                  created,
+              );
     return new Goal(
         'g',
         {
@@ -47,12 +52,24 @@ function goal(
     );
 }
 
-describe('goalStateFor', () => {
+describe('GoalStateFactory.goalStateFor', () => {
     it('cada status persistido corresponde a um estado', () => {
-        expect(goalStateFor(EGoalStatus.IN_PROGRESS) instanceof InProgressGoalState).toBe(true);
-        expect(goalStateFor(EGoalStatus.COMPLETED) instanceof CompletedGoalState).toBe(true);
-        expect(goalStateFor(EGoalStatus.EXPIRED) instanceof ExpiredGoalState).toBe(true);
-        expect(goalStateFor(EGoalStatus.CANCELLED) instanceof CancelledGoalState).toBe(true);
+        expect(
+            GoalStateFactory.goalStateFor(EGoalStatus.IN_PROGRESS) instanceof
+                InProgressGoalState,
+        ).toBe(true);
+        expect(
+            GoalStateFactory.goalStateFor(EGoalStatus.COMPLETED) instanceof
+                CompletedGoalState,
+        ).toBe(true);
+        expect(
+            GoalStateFactory.goalStateFor(EGoalStatus.EXPIRED) instanceof
+                ExpiredGoalState,
+        ).toBe(true);
+        expect(
+            GoalStateFactory.goalStateFor(EGoalStatus.CANCELLED) instanceof
+                CancelledGoalState,
+        ).toBe(true);
     });
 });
 
@@ -83,14 +100,17 @@ describe('Goal – estado EM ANDAMENTO', () => {
     });
 
     it('não conclui manualmente antes de atingir o alvo', () => {
-        expect(() => goal(EGoalStatus.IN_PROGRESS, { current: '10.00' }).complete()).toThrow(
-            GoalTargetAmountMustBeReachedError,
-        );
+        expect(() =>
+            goal(EGoalStatus.IN_PROGRESS, { current: '10.00' }).complete(),
+        ).toThrow(GoalTargetAmountMustBeReachedError);
     });
 
     it('prazo novo precisa estar no futuro', () => {
         const g = goal(EGoalStatus.IN_PROGRESS);
-        const past = new GoalDeadline(new Date(Date.now() - DAY), new Date(Date.now() - 3 * DAY));
+        const past = new GoalDeadline(
+            new Date(Date.now() - DAY),
+            new Date(Date.now() - 3 * DAY),
+        );
 
         expect(() => g.updateDeadline(past)).toThrow();
         g.updateDeadline(undefined);
@@ -98,12 +118,12 @@ describe('Goal – estado EM ANDAMENTO', () => {
     });
 
     it('expire() exige prazo definido e vencido', () => {
-        expect(() => goal(EGoalStatus.IN_PROGRESS, { deadline: 'none' }).expire()).toThrow(
-            GoalWithoutDeadlineCannotExpireError,
-        );
-        expect(() => goal(EGoalStatus.IN_PROGRESS, { deadline: 'future' }).expire()).toThrow(
-            GoalDeadlineMustBeReachedBeforeExpirationError,
-        );
+        expect(() =>
+            goal(EGoalStatus.IN_PROGRESS, { deadline: 'none' }).expire(),
+        ).toThrow(GoalWithoutDeadlineCannotExpireError);
+        expect(() =>
+            goal(EGoalStatus.IN_PROGRESS, { deadline: 'future' }).expire(),
+        ).toThrow(GoalDeadlineMustBeReachedBeforeExpirationError);
 
         const g = goal(EGoalStatus.IN_PROGRESS, { deadline: 'past' });
         g.expire();
@@ -111,8 +131,16 @@ describe('Goal – estado EM ANDAMENTO', () => {
     });
 
     it('expireIfDeadlineReached só age quando o prazo venceu', () => {
-        expect(goal(EGoalStatus.IN_PROGRESS, { deadline: 'future' }).expireIfDeadlineReached()).toBe(false);
-        expect(goal(EGoalStatus.IN_PROGRESS, { deadline: 'none' }).expireIfDeadlineReached()).toBe(false);
+        expect(
+            goal(EGoalStatus.IN_PROGRESS, {
+                deadline: 'future',
+            }).expireIfDeadlineReached(),
+        ).toBe(false);
+        expect(
+            goal(EGoalStatus.IN_PROGRESS, {
+                deadline: 'none',
+            }).expireIfDeadlineReached(),
+        ).toBe(false);
 
         const g = goal(EGoalStatus.IN_PROGRESS, { deadline: 'past' });
         expect(g.expireIfDeadlineReached()).toBe(true);
@@ -122,7 +150,9 @@ describe('Goal – estado EM ANDAMENTO', () => {
     it('não retira mais que o saldo; retirada válida mantém o estado', () => {
         const g = goal(EGoalStatus.IN_PROGRESS, { current: '20.00' });
 
-        expect(() => g.withdraw(money('20.01'))).toThrow(InsufficientGoalBalanceError);
+        expect(() => g.withdraw(money('20.01'))).toThrow(
+            InsufficientGoalBalanceError,
+        );
         g.withdraw(money('5.00'));
         expect(g.currentAmount.equals(money('15.00'))).toBe(true);
         expect(g.isInProgress()).toBe(true);
@@ -131,15 +161,27 @@ describe('Goal – estado EM ANDAMENTO', () => {
 
 describe('Goal – estado CONCLUÍDA', () => {
     it('não recebe aporte nem edição', () => {
-        const g = goal(EGoalStatus.COMPLETED, { current: '100.00', deadline: 'none' });
+        const g = goal(EGoalStatus.COMPLETED, {
+            current: '100.00',
+            deadline: 'none',
+        });
 
-        expect(() => g.contribute(money('1.00'))).toThrow(GoalMustBeInProgressError);
-        expect(() => g.updateTarget(money('500.00'))).toThrow(GoalMustBeInProgressError);
-        expect(() => g.updateDeadline(undefined)).toThrow(GoalMustBeInProgressError);
+        expect(() => g.contribute(money('1.00'))).toThrow(
+            GoalMustBeInProgressError,
+        );
+        expect(() => g.updateTarget(money('500.00'))).toThrow(
+            GoalMustBeInProgressError,
+        );
+        expect(() => g.updateDeadline(undefined)).toThrow(
+            GoalMustBeInProgressError,
+        );
     });
 
     it('complete() é idempotente e não expira', () => {
-        const g = goal(EGoalStatus.COMPLETED, { current: '100.00', deadline: 'none' });
+        const g = goal(EGoalStatus.COMPLETED, {
+            current: '100.00',
+            deadline: 'none',
+        });
 
         g.complete();
         expect(g.isCompleted()).toBe(true);
@@ -148,24 +190,32 @@ describe('Goal – estado CONCLUÍDA', () => {
     });
 
     it('retirada que deixa o saldo abaixo do alvo volta para em andamento', () => {
-        const g = goal(EGoalStatus.COMPLETED, { current: '100.00', deadline: 'none' });
+        const g = goal(EGoalStatus.COMPLETED, {
+            current: '100.00',
+            deadline: 'none',
+        });
         g.withdraw(money('1.00'));
 
         expect(g.isInProgress()).toBe(true);
     });
 
     it('não pode ser reativada', () => {
-        expect(() => goal(EGoalStatus.COMPLETED, { current: '100.00' }).reactivate()).toThrow(
-            OnlyExpiredGoalsCanBeReactivatedError,
-        );
+        expect(() =>
+            goal(EGoalStatus.COMPLETED, { current: '100.00' }).reactivate(),
+        ).toThrow(OnlyExpiredGoalsCanBeReactivatedError);
     });
 });
 
 describe('Goal – estado EXPIRADA', () => {
     it('não recebe aporte nem conclui', () => {
-        const g = goal(EGoalStatus.EXPIRED, { current: '100.00', deadline: 'past' });
+        const g = goal(EGoalStatus.EXPIRED, {
+            current: '100.00',
+            deadline: 'past',
+        });
 
-        expect(() => g.contribute(money('1.00'))).toThrow(GoalMustBeInProgressError);
+        expect(() => g.contribute(money('1.00'))).toThrow(
+            GoalMustBeInProgressError,
+        );
         expect(() => g.complete()).toThrow(ExpiredGoalCannotBeCompletedError);
     });
 
@@ -177,7 +227,10 @@ describe('Goal – estado EXPIRADA', () => {
     });
 
     it('permite retirar (estorno) e continua expirada', () => {
-        const g = goal(EGoalStatus.EXPIRED, { current: '30.00', deadline: 'past' });
+        const g = goal(EGoalStatus.EXPIRED, {
+            current: '30.00',
+            deadline: 'past',
+        });
         g.withdraw(money('30.00'));
 
         expect(g.isExpired()).toBe(true);
@@ -198,10 +251,18 @@ describe('Goal – estado CANCELADA', () => {
     it('é estado final: nada de aporte, retirada, edição ou nova expiração', () => {
         const g = goal(EGoalStatus.CANCELLED, { deadline: 'past' });
 
-        expect(() => g.contribute(money('1.00'))).toThrow(GoalMustBeInProgressError);
-        expect(() => g.withdraw(money('1.00'))).toThrow(GoalMustBeInProgressError);
-        expect(() => g.updateTarget(money('10.00'))).toThrow(GoalMustBeInProgressError);
-        expect(() => g.reactivate()).toThrow(OnlyExpiredGoalsCanBeReactivatedError);
+        expect(() => g.contribute(money('1.00'))).toThrow(
+            GoalMustBeInProgressError,
+        );
+        expect(() => g.withdraw(money('1.00'))).toThrow(
+            GoalMustBeInProgressError,
+        );
+        expect(() => g.updateTarget(money('10.00'))).toThrow(
+            GoalMustBeInProgressError,
+        );
+        expect(() => g.reactivate()).toThrow(
+            OnlyExpiredGoalsCanBeReactivatedError,
+        );
         expect(g.expireIfDeadlineReached()).toBe(false);
 
         g.expire(); // não ressuscita como expirada
@@ -211,14 +272,20 @@ describe('Goal – estado CANCELADA', () => {
     it('cancelar de novo falha', () => {
         const g = goal(EGoalStatus.CANCELLED);
 
-        expect(() => g.validateCancellation()).toThrow(GoalAlreadyCancelledError);
+        expect(() => g.validateCancellation()).toThrow(
+            GoalAlreadyCancelledError,
+        );
         expect(() => g.cancel()).toThrow(GoalAlreadyCancelledError);
     });
 });
 
 describe('Goal – cancelamento a partir dos demais estados', () => {
     it('zera o saldo e cancela, qualquer que seja o estado de origem', () => {
-        for (const status of [EGoalStatus.IN_PROGRESS, EGoalStatus.COMPLETED, EGoalStatus.EXPIRED]) {
+        for (const status of [
+            EGoalStatus.IN_PROGRESS,
+            EGoalStatus.COMPLETED,
+            EGoalStatus.EXPIRED,
+        ]) {
             const g = goal(status, { current: '40.00', deadline: 'none' });
             g.cancel();
 
