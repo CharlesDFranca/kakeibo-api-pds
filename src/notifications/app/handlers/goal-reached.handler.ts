@@ -7,13 +7,6 @@ import {
 import { ENotificationType } from '@/notifications/domain/entities/notification.entity';
 import { CreateNotificationUseCase } from '../use-cases/notification-use-cases';
 
-function formatBrl(value: string | number): string {
-    return Number(value).toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL',
-    });
-}
-
 @Injectable()
 export class GoalReachedHandler {
     private readonly logger = new Logger(GoalReachedHandler.name);
@@ -35,7 +28,7 @@ export class GoalReachedHandler {
             userId: event.userId,
             type: ENotificationType.GOAL_REACHED,
             title: 'Meta atingida!',
-            message: `Você atingiu a meta "${event.goalName}" (${formatBrl(event.targetAmount)}).`,
+            message: `Você atingiu a meta "${event.goalName}" (${this.formatBrl(event.targetAmount)}).`,
         });
 
         this.logger.log(`Notificação criada para a meta ${event.goalId}`);
