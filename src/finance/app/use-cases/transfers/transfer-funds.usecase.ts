@@ -46,7 +46,6 @@ export class TransferFundsUseCase implements IBaseUseCase<
             const transactionRepository =
                 this.financeUow.getTransactionRepository();
 
-            // Bloqueia as duas carteiras em ordem fixa (RN08 / RN10 / RNF02).
             const [sourceWallet, destinationWallet] = await WalletLocker.lockPair(
                 walletRepository,
                 input.userId,

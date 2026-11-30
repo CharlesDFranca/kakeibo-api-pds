@@ -6,7 +6,6 @@ import { GoalDeadlineMustBeReachedBeforeExpirationError } from '../../errors/goa
 import { GoalDeadlineCannotAlreadyBeExpiredError } from '../../errors/goal-deadline-cannot-already-be-expired.error';
 import { GoalContext, GoalState } from './goal-state';
 
-/** Meta em andamento: o único estado que aceita aportes e edição. */
 export class InProgressGoalState extends GoalState {
     public readonly status = EGoalStatus.IN_PROGRESS;
 
@@ -60,7 +59,6 @@ export class InProgressGoalState extends GoalState {
         ctx.touch();
     }
 
-    /** Aporte ou novo alvo que cobre o saldo conclui a meta (RN12). */
     private concludeIfTargetReached(ctx: GoalContext): void {
         if (ctx.currentAmount.isGreaterThanOrEqual(ctx.targetAmount)) {
             this.complete(ctx);

@@ -54,7 +54,6 @@ export class TypeOrmWalletRepository implements IWalletRepository {
             where: { id: walletId, userId },
         };
 
-        // O lock pessimista só é válido dentro de uma transação ativa.
         if (options?.forUpdate && this.isInTransaction()) {
             query.lock = { mode: 'pessimistic_write' };
         }

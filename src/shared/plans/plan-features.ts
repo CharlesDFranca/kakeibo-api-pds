@@ -1,7 +1,6 @@
 import { EFeature } from './feature.enum';
 import { EPlan } from './plan.enum';
 
-/** Fonte única do que cada plano libera (Tabela 28 do documento). */
 export class PlanFeatures {
     static readonly TABLE: Record<EPlan, readonly EFeature[]> = {
         [EPlan.FREE]: [],
@@ -24,7 +23,6 @@ export class PlanFeatures {
         return PlanFeatures.TABLE[plan].includes(feature);
     }
 
-    /** Menor plano que libera a funcionalidade (usado na mensagem de erro). */
     static minimumFor(feature: EFeature): EPlan {
         return (
             PlanFeatures.ORDER.find((plan) =>

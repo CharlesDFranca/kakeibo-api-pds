@@ -4,10 +4,6 @@ import type {
     IFundsAllocationSource,
 } from '../contracts/funds-allocation.contract';
 
-/**
- * Composite das fontes de alocação. Sem nenhuma fonte registrada, nada
- * está alocado. Basta UMA fonte responder "sim" para bloquear.
- */
 @Injectable()
 export class FundsAllocationRegistry implements IFundsAllocationRegistry {
     private readonly sources: IFundsAllocationSource[] = [];

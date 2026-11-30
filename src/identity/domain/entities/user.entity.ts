@@ -10,7 +10,6 @@ type UserProps = {
     email: Email;
     password: string;
     plan: EPlan;
-    /** Ids dos tutoriais (um por tela) que o usuário já viu. */
     seenTutorials?: string[];
 };
 

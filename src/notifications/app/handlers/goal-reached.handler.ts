@@ -7,7 +7,6 @@ import {
 import { ENotificationType } from '@/notifications/domain/entities/notification.entity';
 import { CreateNotificationUseCase } from '../use-cases/notification-use-cases';
 
-/** Valor em reais no formato brasileiro (ex.: R$ 6.500,00). */
 function formatBrl(value: string | number): string {
     return Number(value).toLocaleString('pt-BR', {
         style: 'currency',
@@ -15,7 +14,6 @@ function formatBrl(value: string | number): string {
     });
 }
 
-/** Consumidor de `planning.goal.reached` (Figura 29 do documento). */
 @Injectable()
 export class GoalReachedHandler {
     private readonly logger = new Logger(GoalReachedHandler.name);
@@ -24,7 +22,6 @@ export class GoalReachedHandler {
         private readonly createNotification: CreateNotificationUseCase,
     ) {}
 
-    /** Valor em reais no formato brasileiro (ex.: R$ 6.500,00). */
     private formatBrl(value: string | number): string {
         return Number(value).toLocaleString('pt-BR', {
             style: 'currency',

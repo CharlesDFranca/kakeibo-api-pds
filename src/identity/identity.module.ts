@@ -60,7 +60,6 @@ import { FinanceModule } from '@/finance/finance.module';
             provide: IDENTITY_TOKENS.UNIT_OF_WORK,
             useClass: TypeOrmIdentityUnitOfWork,
         },
-        // A ordem importa: o PlanGuard usa o `request.auth` do SessionGuard.
         { provide: APP_GUARD, useClass: SessionGuard },
         { provide: APP_GUARD, useClass: PlanGuard },
     ],

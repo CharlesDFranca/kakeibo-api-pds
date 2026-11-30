@@ -36,7 +36,6 @@ export class Category extends BaseEntity<CategoryProps> {
     }
 
     public rename(name: Name) {
-        // Categorias de sistema são localizadas pelo nome e não podem ser alteradas
         if (this.isSystem) throw new SystemCategoryCannotBeRenamedError();
 
         if (this.name.equals(name)) return;

@@ -3,11 +3,6 @@ import { PLANNING_TOKENS } from '@/planning/planning.tokens';
 import type { IPlanningUnitOfWork } from '@/planning/app/contracts/planning-unit-of-work.contract';
 import type { IFundsAllocationSource } from '@/finance/app/contracts/funds-allocation.contract';
 
-/**
- * Planning informa ao Finance quais valores estão comprometidos com metas.
- * Implementa a porta definida pelo Finance (a dependência vai de Planning
- * para Finance).
- */
 @Injectable()
 export class GoalFundsAllocationSource implements IFundsAllocationSource {
     constructor(

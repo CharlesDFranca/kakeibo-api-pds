@@ -52,7 +52,6 @@ export class DepositGoalUseCase implements IBaseUseCase<
     ) {}
 
     async execute(input: DepositGoalInput): Promise<DepositGoalOutput> {
-        // Valor positivo e com no máximo duas casas decimais (RN14/RN15)
         const amount = Money.fromAmount(input.amount);
 
         const result = await this.planningUow.transaction(
@@ -67,7 +66,6 @@ export class DepositGoalUseCase implements IBaseUseCase<
                 );
                 if (!goal) throw new GoalNotFoundError();
 
-                // ECUS24 – Verificar validade da meta (RN11 / RN12)
                 if (goal.expireIfDeadlineReached()) {
                     await goalRepository.update(goal);
                 }
@@ -119,7 +117,6 @@ export class DepositGoalUseCase implements IBaseUseCase<
         if ('expired' in result)
             throw new GoalExpiredCannotReceiveDepositError();
 
-        // Evento publicado só depois do commit (seção 6.3.3 do documento)
         if (result.reached) {
             this.eventBus.publish(
                 new GoalReachedEvent(

@@ -89,7 +89,6 @@ describe('DeleteTransactionUseCase', () => {
             makeTransaction('t4', ETransactionType.EXPENSE, '10.00'),
         );
 
-        // Simula outra exclusão concluída entre a primeira leitura e o lock.
         let reads = 0;
         uow.transactions.onFind = () => {
             reads += 1;

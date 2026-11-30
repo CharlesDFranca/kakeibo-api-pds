@@ -12,7 +12,6 @@ type FindTransferByIdInput = {
 
 type FindTransferByIdOutput = TransferDetails;
 
-/** ECUS10 (passos 3–4): dados de uma transferência antes do estorno. */
 @Injectable()
 export class FindTransferByIdUseCase implements IBaseUseCase<
     FindTransferByIdInput,

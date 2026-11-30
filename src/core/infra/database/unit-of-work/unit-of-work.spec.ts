@@ -1,12 +1,6 @@
 import { BaseTypeOrmUnitOfWork } from './base-typeorm-unit-of-work';
 import { TransactionContext } from './transaction-context';
 
-/**
- * Prova a atomicidade entre contextos (RNF02): repositórios de módulos
- * diferentes (Finance e Planning) enxergam o MESMO EntityManager dentro de
- * uma `transaction()`, então um erro desfaz tudo junto.
- */
-
 type FakeManager = { name: string };
 
 function fakeDataSource() {
@@ -32,7 +26,6 @@ function fakeDataSource() {
     return { dataSource, defaultManager, events };
 }
 
-// Duas UoWs de "contextos" diferentes, como TypeOrmFinanceUnitOfWork e TypeOrmPlanningUnitOfWork.
 class FinanceUow extends BaseTypeOrmUnitOfWork {
     managerSeen(fallback: FakeManager) {
         return TransactionContext.getManager(fallback as never) as unknown as FakeManager;
@@ -54,7 +47,7 @@ describe('Unit of Work compartilhada entre contextos', () => {
 
         const seen = await planning.transaction(async () => finance.managerSeen(dataSource.manager));
 
-        expect(seen.name).toBe('tx-1'); // o manager da transação, não o padrão
+        expect(seen.name).toBe('tx-1');
     });
 
     it('um erro depois do passo do Finance faz rollback de tudo e relança', async () => {
@@ -64,7 +57,7 @@ describe('Unit of Work compartilhada entre contextos', () => {
 
         await expect(
             planning.transaction(async () => {
-                finance.managerSeen(dataSource.manager); // passo do Finance (débito da carteira)
+                finance.managerSeen(dataSource.manager);
                 throw new Error('falha ao gravar a movimentação da meta');
             }),
         ).rejects.toThrow('falha ao gravar a movimentação da meta');

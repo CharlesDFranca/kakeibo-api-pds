@@ -127,8 +127,6 @@ import { TypeOrmFinanceDashboardQuery } from './infra/queries/typeorm-finance-da
             useClass: FinanceFacadeService,
         },
 
-        // Outros contextos (ex.: Planning) se registram aqui para informar
-        // dinheiro comprometido; o Finance não depende deles.
         {
             provide: FINANCE_TOKENS.FUNDS_ALLOCATION,
             useClass: FundsAllocationRegistry,

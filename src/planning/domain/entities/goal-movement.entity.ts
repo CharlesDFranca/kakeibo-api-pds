@@ -27,9 +27,6 @@ export class GoalMovement extends BaseEntity<GoalMovementProps> {
         }
     }
 
-    //#region Factories
-
-    /** Aporte de uma carteira na meta. */
     public static deposit(
         id: string,
         data: {
@@ -48,10 +45,6 @@ export class GoalMovement extends BaseEntity<GoalMovementProps> {
         );
     }
 
-    /**
-     * Movimentação compensatória que desfaz um aporte (RN13): mesmo valor,
-     * meta e carteira do aporte original, apontando para ele.
-     */
     public static reversalOf(
         deposit: GoalMovement,
         id: string,
@@ -72,7 +65,6 @@ export class GoalMovement extends BaseEntity<GoalMovementProps> {
             now,
         );
     }
-    //#endregion
 
     public get goalId(): string {
         return this.props.goalId;
@@ -98,10 +90,6 @@ export class GoalMovement extends BaseEntity<GoalMovementProps> {
         return this.props.revertedDepositId;
     }
 
-    /**
-     * Only deposits can be reverted. Whether a deposit has already been
-     * reverted is checked through its compensating movement (RN13).
-     */
     public canRevert(): boolean {
         return this.isDeposit();
     }

@@ -65,7 +65,6 @@ export class GetFinanceDashboardUseCase {
                 input.userId,
                 filters,
             ),
-            // Análise de despesas por categoria: Plus e Pro (Tabela 28)
             PlanFeatures.allows(input.plan, EFeature.CATEGORY_ANALYSIS)
                 ? this.financeDashboardQuery.getExpensesByCategory(
                       input.userId,

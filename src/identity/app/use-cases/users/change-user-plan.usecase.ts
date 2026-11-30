@@ -12,11 +12,6 @@ type ChangeUserPlanInput = {
 
 type ChangeUserPlanOutput = { plan: EPlan };
 
-/**
- * Troca o plano do usuário. O documento não define cobrança: enquanto não
- * houver integração de pagamento, a troca é direta.
- * Rebaixar não apaga dados; só bloqueia as rotas do plano perdido.
- */
 @Injectable()
 export class ChangeUserPlanUseCase implements IBaseUseCase<
     ChangeUserPlanInput,

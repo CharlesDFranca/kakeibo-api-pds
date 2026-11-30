@@ -6,10 +6,6 @@ import { FeatureNotAvailableInPlanError } from '@/shared/domain/errors/feature-n
 import { EFeature } from '@/shared/plans/feature.enum';
 import { PlanFeatures } from '@/shared/plans/plan-features';
 
-/**
- * Aplica `@RequiresFeature`. Precisa rodar depois do SessionGuard, que
- * preenche `request.auth` (com o plano atual do usuário).
- */
 @Injectable()
 export class PlanGuard implements CanActivate {
     constructor(private readonly reflector: Reflector) {}

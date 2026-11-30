@@ -47,9 +47,6 @@ export class RevertTransferUseCase implements IBaseUseCase<
 
             if (!found) throw new TransferNotFoundError();
 
-            // Bloqueia as duas carteiras (em ordem fixa, sem deadlock) antes de
-            // validar o estado da transferência (RN08 / RNF02).
-            // No estorno o valor volta da carteira de destino para a de origem.
             const [sourceWallet, destinationWallet] = await WalletLocker.lockPair(
                 walletRepository,
                 input.userId,
@@ -57,8 +54,6 @@ export class RevertTransferUseCase implements IBaseUseCase<
                 found.sourceWalletId,
             );
 
-            // Relê a transferência já com o lock: um estorno concorrente da
-            // mesma transferência não pode ser aplicado duas vezes.
             const transfer = await transferRepository.findUserTransferById(
                 input.userId,
                 input.transferId,

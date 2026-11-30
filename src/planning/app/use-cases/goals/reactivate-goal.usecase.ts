@@ -33,7 +33,6 @@ export class ReactivateGoalUseCase implements IBaseUseCase<
 
         const now = new Date();
 
-        // RN11: a meta vencida expira automaticamente antes de ser reativada
         goal.expireIfDeadlineReached(now);
 
         goal.reactivate(new GoalDeadline(input.deadline, now));

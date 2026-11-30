@@ -12,7 +12,6 @@ import {
 import { GoalReachedHandler } from './app/handlers/goal-reached.handler';
 import { NotificationController } from './presentation/controllers/notification.controller';
 
-/** Contexto consumidor de eventos (F10 – plano Pro). */
 @Module({
     imports: [CoreModule, TypeOrmModule.forFeature([NotificationEntity])],
     controllers: [NotificationController],

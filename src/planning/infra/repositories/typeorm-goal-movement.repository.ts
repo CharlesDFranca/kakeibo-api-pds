@@ -52,7 +52,6 @@ export class TypeOrmGoalMovementRepository implements IGoalMovementRepository {
     ): Promise<boolean> {
         const result = await this.goalMovementRepository
             .createQueryBuilder('deposit')
-            // dono: pela meta (o Planning não enxerga a tabela de carteiras)
             .innerJoin('deposit.goal', 'goal')
             .where('deposit.walletId = :walletId', {
                 walletId,

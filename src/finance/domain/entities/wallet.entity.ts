@@ -58,11 +58,6 @@ export class Wallet extends BaseEntity<WalletProps> {
         return this.props.balance.isGreaterThanOrEqual(amount);
     }
 
-    /**
-     * Checks whether the balance can absorb the removal of a transaction
-     * without becoming negative (RN15). Removing a credit takes the amount
-     * back out of the wallet; removing a debit returns it.
-     */
     public canAdjustBalanceForDeletionOf(transaction: Transaction): boolean {
         const { effect, amount } = transaction.calculateBalanceImpact();
 
@@ -71,7 +66,6 @@ export class Wallet extends BaseEntity<WalletProps> {
         return effect === 'DEBIT';
     }
 
-    /** validarAjusteSaldo (US18): falha se a exclusão geraria saldo inválido. */
     public validateBalanceAdjustmentForDeletionOf(
         transaction: Transaction,
     ): void {
@@ -80,7 +74,6 @@ export class Wallet extends BaseEntity<WalletProps> {
         }
     }
 
-    /** ajustarSaldoParaExclusao (US18): desfaz o efeito da transação no saldo. */
     public adjustBalanceForDeletionOf(transaction: Transaction): void {
         const { effect, amount } = transaction.calculateBalanceImpact();
 

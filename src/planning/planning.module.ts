@@ -75,7 +75,6 @@ export class PlanningModule implements OnModuleInit {
         private readonly goalFunds: GoalFundsAllocationSource,
     ) {}
 
-    /** Planning se registra no Finance: a dependência aponta para o Finance. */
     onModuleInit(): void {
         this.fundsAllocation.register(this.goalFunds);
     }

@@ -8,7 +8,6 @@ type ResetTutorialsInput = { userId: string };
 
 type ResetTutorialsOutput = { seenTutorials: string[] };
 
-/** Zera os tutoriais vistos, para o usuário rever o app como na primeira vez. O registro fica no usuário, então vale em qualquer navegador. */
 @Injectable()
 export class ResetTutorialsUseCase implements IBaseUseCase<
     ResetTutorialsInput,

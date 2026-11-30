@@ -86,8 +86,6 @@ export class Goal extends BaseEntity<GoalProps> {
         this.touch();
     }
 
-    // ---- Transições: quem decide é o estado atual (padrão State) ----
-
     public contribute(amount: Money): void {
         this.state.contribute(this.context, amount);
     }
@@ -113,10 +111,6 @@ export class Goal extends BaseEntity<GoalProps> {
         this.state.expire(this.context);
     }
 
-    /**
-     * RN11 – a goal that reached its deadline is automatically expired.
-     * Returns true when the status was changed by this call.
-     */
     public expireIfDeadlineReached(now: Date = new Date()): boolean {
         return this.state.expireIfDeadlineReached(this.context, now);
     }
@@ -137,7 +131,6 @@ export class Goal extends BaseEntity<GoalProps> {
         this.state.updateDeadline(this.context, deadline);
     }
 
-    /** Estado derivado do status persistido. */
     private get state(): GoalState {
         return GoalStateFactory.goalStateFor(this.props.status.value);
     }
@@ -146,7 +139,6 @@ export class Goal extends BaseEntity<GoalProps> {
         this.props.status = new GoalStatus(status);
     }
 
-    /** Visão restrita da meta oferecida aos estados. */
     private get context(): GoalContext {
         // eslint-disable-next-line @typescript-eslint/no-this-alias
         const goal = this;

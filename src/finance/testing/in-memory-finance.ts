@@ -12,11 +12,6 @@ import type { IWalletRepository } from '@/finance/domain/repositories/wallet-rep
 import { Name } from '@/shared/domain/value-objects/name.vo';
 import { Money } from '@/shared/domain/value-objects/money.vo';
 
-/**
- * Dublês em memória usados apenas nos testes unitários dos casos de uso
- * (sem banco de dados).
- */
-
 export class SequentialIdGenerator implements IIDGenerator {
     private counter = 0;
 
@@ -29,7 +24,6 @@ export class SequentialIdGenerator implements IIDGenerator {
 export class InMemoryWalletRepository implements IWalletRepository {
     public readonly wallets = new Map<string, Wallet>();
 
-    /** Ordem em que as carteiras foram lidas com `forUpdate` (lock). */
     public readonly lockedIds: string[] = [];
 
     create(wallet: Wallet): Promise<void> {
@@ -79,7 +73,6 @@ export class InMemoryWalletRepository implements IWalletRepository {
 export class InMemoryTransactionRepository implements ITransactionRepository {
     public readonly transactions = new Map<string, Transaction>();
 
-    /** Simula uma exclusão concorrente ocorrida durante a espera do lock. */
     public onFind?: () => void;
 
     create(transaction: Transaction): Promise<void> {
@@ -209,7 +202,6 @@ export class InMemoryFinanceUnitOfWork implements IFinanceUnitOfWork {
     public readonly categories = new InMemoryCategoryRepository();
     public readonly transfers = new InMemoryTransferRepository();
 
-    /** Quantas vezes `transaction()` foi chamada. */
     public transactionCalls = 0;
 
     transaction<T>(work: () => Promise<T>): Promise<T> {
@@ -234,7 +226,6 @@ export class InMemoryFinanceUnitOfWork implements IFinanceUnitOfWork {
     }
 }
 
-/** Fábrica de entidades prontas para os testes. */
 export class FinanceFixtures {
     static makeWallet(id: string, balance: string, userId = 'user-1'): Wallet {
         const now = new Date();

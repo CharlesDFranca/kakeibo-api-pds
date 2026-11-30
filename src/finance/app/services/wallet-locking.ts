@@ -3,14 +3,6 @@ import { IWalletRepository } from '@/finance/domain/repositories/wallet-reposito
 import { WalletNotFoundError } from '../errors/wallet-not-found.error';
 
 export class WalletLocker {
-    /**
-     * Carrega e bloqueia (SELECT ... FOR UPDATE) as carteiras informadas, sempre
-     * em ordem crescente de id. A ordem fixa evita deadlock quando duas operações
-     * concorrentes envolvem as mesmas carteiras em sentidos opostos (RN08 / RNF02).
-     *
-     * Retorna as carteiras na ordem solicitada. Deve ser chamada dentro de uma
-     * transação (Unit of Work).
-     */
     static async lock(
         walletRepository: IWalletRepository,
         userId: string,
@@ -30,7 +22,6 @@ export class WalletLocker {
             wallets.set(walletId, wallet);
         }
 
-        // Devolve as carteiras na mesma ordem em que foram solicitadas.
         return walletIds.map((walletId) => {
             const wallet = wallets.get(walletId);
 
@@ -40,7 +31,6 @@ export class WalletLocker {
         });
     }
 
-    /** Variante para operações entre duas carteiras (transferência e estorno). */
     static async lockPair(
         walletRepository: IWalletRepository,
         userId: string,

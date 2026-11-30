@@ -8,7 +8,6 @@ type MarkTutorialSeenInput = { userId: string; tutorial: string };
 
 type MarkTutorialSeenOutput = { seenTutorials: string[] };
 
-/** Marca o tutorial de uma tela como visto. Idempotente. O registro fica no usuário, então vale em qualquer navegador. */
 @Injectable()
 export class MarkTutorialSeenUseCase implements IBaseUseCase<
     MarkTutorialSeenInput,

@@ -1,4 +1,3 @@
-/** Categorias criadas para todo novo usuário (ele pode renomeá-las). */
 export enum BasicCategories {
     FOOD = 'Alimentação',
     TRANSPORTATION = 'Transporte',

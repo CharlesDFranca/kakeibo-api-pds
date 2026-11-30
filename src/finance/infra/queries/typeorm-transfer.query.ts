@@ -45,7 +45,6 @@ export class TypeOrmTransferQuery implements ITransferQuery {
         return transfer ? this.toDetails(transfer) : null;
     }
 
-    /** Apenas transferências com as duas carteiras do usuário (RNF01). */
     private baseQuery(userId: string): SelectQueryBuilder<TransferEntity> {
         return this.transferRepository
             .createQueryBuilder('transfer')

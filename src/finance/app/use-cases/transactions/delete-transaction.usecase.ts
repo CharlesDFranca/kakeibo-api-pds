@@ -42,7 +42,6 @@ export class DeleteTransactionUseCase implements IBaseUseCase<
 
             if (!found) throw new TransactionNotFoundError();
 
-            // Bloqueia a carteira antes de ajustar o saldo (RN08 / RNF02).
             const wallet = await walletRepository.findUserWalletById(
                 input.userId,
                 found.walletId,
@@ -51,9 +50,6 @@ export class DeleteTransactionUseCase implements IBaseUseCase<
 
             if (!wallet) throw new WalletNotFoundError();
 
-            // Relê a transação já com o lock: se uma exclusão concorrente a
-            // removeu enquanto esperávamos, o saldo não pode ser ajustado duas
-            // vezes.
             const transaction =
                 await transactionRepository.findUserTransactionById(
                     input.userId,
@@ -62,7 +58,6 @@ export class DeleteTransactionUseCase implements IBaseUseCase<
 
             if (!transaction) throw new TransactionNotFoundError();
 
-            // ECUS22 – Verificar vínculo com meta (RN03)
             const linkedToGoal = await this.fundsAllocation.isTransactionAllocated(
                 input.userId,
                 transaction.id,
@@ -74,7 +69,6 @@ export class DeleteTransactionUseCase implements IBaseUseCase<
                 throw new TransactionCannotBeDeletedError();
             }
 
-            // RN08 / RN15 – o ajuste não pode gerar saldo inválido
             wallet.validateBalanceAdjustmentForDeletionOf(transaction);
 
             wallet.adjustBalanceForDeletionOf(transaction);

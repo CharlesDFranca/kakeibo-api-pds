@@ -67,7 +67,6 @@ export class ReverseGoalDepositUseCase implements IBaseUseCase<
                 throw new GoalMovementCannotBeRevertedError();
             }
 
-            // ECUS23 – Verificar estorno único do aporte (RN13)
             if (await goalMovementRepository.isDepositReverted(deposit.id)) {
                 throw new GoalDepositAlreadyRevertedError();
             }

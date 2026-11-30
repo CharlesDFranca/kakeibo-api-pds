@@ -61,7 +61,6 @@ export class UsersController {
         });
     }
 
-    /** Registra que o usuário já viu o tutorial de uma tela (vale em qualquer navegador). */
     @Patch('me/tutorials')
     @HttpCode(HttpStatus.OK)
     async markTutorialSeen(
@@ -74,7 +73,6 @@ export class UsersController {
         });
     }
 
-    /** Zera os tutoriais vistos: todos voltam a aparecer como na primeira visita. */
     @Delete('me/tutorials')
     @HttpCode(HttpStatus.OK)
     async resetTutorials(@CurrentUserId() userId: string) {

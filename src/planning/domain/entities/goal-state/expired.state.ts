@@ -3,7 +3,6 @@ import { GoalDeadline } from '../../value-objects/goal-deadline.vo';
 import { ExpiredGoalCannotBeCompletedError } from '../../errors/expired-goal-cannot-be-completed.error';
 import { GoalContext, GoalState } from './goal-state';
 
-/** Meta expirada (RN11): não recebe aportes, mas pode ser reativada (RN12). */
 export class ExpiredGoalState extends GoalState {
     public readonly status = EGoalStatus.EXPIRED;
 
@@ -18,6 +17,5 @@ export class ExpiredGoalState extends GoalState {
     }
 
     public expire(): void {
-        // já expirada: nada a fazer
     }
 }

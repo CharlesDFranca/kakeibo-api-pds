@@ -31,7 +31,6 @@ export class ListGoalsUseCase implements IBaseUseCase<
     async execute(input: ListGoalsInput): Promise<ListGoalsOutput> {
         const goals = await this.goalRepository.findAllForUser(input.userId);
 
-        // RN11 – expiração automática ao atingir o prazo
         for (const goal of goals) {
             if (goal.expireIfDeadlineReached()) {
                 await this.goalRepository.update(goal);

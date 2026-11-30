@@ -66,8 +66,6 @@ export class RegisterTransactionUseCase implements IBaseUseCase<
                 throw new CategoryNotFoundError();
             }
 
-            // RN08 / RN10 / RNF02: bloqueia a carteira para que leituras de saldo
-            // concorrentes não ultrapassem o saldo disponível.
             const wallet = await walletRepository.findUserWalletById(
                 input.userId,
                 input.walletId,
@@ -103,7 +101,6 @@ export class RegisterTransactionUseCase implements IBaseUseCase<
             return transaction;
         });
 
-        // Evento publicado só depois do commit (seção 6.3.3 do documento)
         this.eventBus.publish(
             new TransactionCreatedEvent(
                 transaction.id,

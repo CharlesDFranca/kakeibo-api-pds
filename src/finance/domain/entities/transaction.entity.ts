@@ -14,11 +14,9 @@ type TransactionProps = {
     date: Date;
     walletId: string;
     categoryId: string;
-    /** Obrigatório em movimentações novas do tipo TRANSFER (opcional em dados legados). */
     direction?: ETransactionDirection;
 };
 
-/** Dados para criar uma receita ou despesa informada pelo usuário. */
 export type RegisterTransactionData = {
     description: string;
     amount: Money;
@@ -28,16 +26,13 @@ export type RegisterTransactionData = {
     categoryId: string;
 };
 
-/** Dados comuns às duas pontas de uma transferência. */
 export type TransferLegData = {
     walletId: string;
     categoryId: string;
     amount: Money;
-    /** Padrão: "Transfer". */
     description?: string;
 };
 
-/** Efeito de uma transação no saldo da carteira (CREDIT soma, DEBIT subtrai). */
 export type BalanceImpact = {
     effect: 'CREDIT' | 'DEBIT' | 'NONE';
     amount: Money;
@@ -61,12 +56,6 @@ export class Transaction extends BaseEntity<TransactionProps> {
         }
     }
 
-    //#region Factories
-    // Cada tipo de transação nasce por um método nomeado: o chamador diz a
-    // intenção (receita, saldo inicial, ponta de transferência) e a entidade
-    // decide descrição padrão, direção e regras de criação (GRASP Creator).
-
-    /** Receita ou despesa informada pelo usuário. Outros tipos são recusados. */
     public static register(
         id: string,
         data: RegisterTransactionData,
@@ -91,7 +80,6 @@ export class Transaction extends BaseEntity<TransactionProps> {
         );
     }
 
-    /** Lançamento que registra o saldo inicial de uma carteira nova. */
     public static openingBalance(
         id: string,
         data: { walletId: string; categoryId: string; amount: Money },
@@ -112,7 +100,6 @@ export class Transaction extends BaseEntity<TransactionProps> {
         );
     }
 
-    /** Ponta de saída de uma transferência (debita a carteira). */
     public static transferOut(
         id: string,
         data: TransferLegData,
@@ -121,7 +108,6 @@ export class Transaction extends BaseEntity<TransactionProps> {
         return Transaction.transferLeg(id, data, ETransactionDirection.OUT, date);
     }
 
-    /** Ponta de entrada de uma transferência (credita a carteira). */
     public static transferIn(
         id: string,
         data: TransferLegData,
@@ -130,7 +116,6 @@ export class Transaction extends BaseEntity<TransactionProps> {
         return Transaction.transferLeg(id, data, ETransactionDirection.IN, date);
     }
 
-    /** Ponta de transferência cujo sentido só é conhecido em tempo de execução. */
     public static transferLeg(
         id: string,
         data: TransferLegData,
@@ -152,9 +137,7 @@ export class Transaction extends BaseEntity<TransactionProps> {
             date,
         );
     }
-    //#endregion
 
-    //#region Getters
     public get description(): string {
         return this.props.description;
     }
@@ -183,8 +166,6 @@ export class Transaction extends BaseEntity<TransactionProps> {
         return this.props.direction;
     }
 
-    //#endregion
-
     public isIncome(): boolean {
         return this.type.isIncome();
     }
@@ -205,12 +186,6 @@ export class Transaction extends BaseEntity<TransactionProps> {
         return this.type.isAdjustment();
     }
 
-    /**
-     * calcularImpactoNoSaldo (US18): quanto a transação alterou o saldo da
-     * carteira e em que sentido. Saldo inicial e receita somam, despesa
-     * subtrai e movimentações TRANSFER seguem o seu `direction`. Um ajuste, ou
-     * uma movimentação legada sem sentido, não tem efeito calculável (NONE).
-     */
     public calculateBalanceImpact(): BalanceImpact {
         const amount = this.amount;
 
@@ -231,11 +206,6 @@ export class Transaction extends BaseEntity<TransactionProps> {
         return { effect: 'NONE', amount };
     }
 
-    /**
-     * Only manually registered income/expense transactions may be deleted.
-     * Transfer legs belong to a Transfer (which has its own revert flow) and
-     * opening balance/adjustments are system-generated wallet history.
-     */
     public canBeDeleted(): boolean {
         return this.isIncome() || this.isExpense();
     }

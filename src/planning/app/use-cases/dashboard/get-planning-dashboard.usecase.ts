@@ -33,7 +33,6 @@ export class GetPlanningDashboardUseCase {
             this.limit,
         );
 
-        // Valores monetários saem como texto ("50.00"), igual ao resto da API.
         return goals.map((goal) => ({
             ...goal,
             currentAmount: goal.currentAmount.amount,

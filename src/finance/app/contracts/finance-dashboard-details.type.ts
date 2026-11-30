@@ -28,7 +28,6 @@ export type FinanceDashboardFilters = {
 export type FinanceDashboardDetails = {
     balance: DashboardBalance;
     financialEvolution: FinancialEvolution[];
-    /** `null` quando o plano do usuário não inclui a análise por categoria. */
     expensesByCategory: ExpensesByCategory[] | null;
     recentTransactions: TransactionDetails[];
 };

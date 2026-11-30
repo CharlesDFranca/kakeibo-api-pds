@@ -48,7 +48,6 @@ export class FindGoalByIdUseCase implements IBaseUseCase<
 
         if (!goal) throw new GoalNotFoundError();
 
-        // RN11 – expiração automática ao atingir o prazo
         if (goal.expireIfDeadlineReached()) {
             await this.goalRepository.update(goal);
         }

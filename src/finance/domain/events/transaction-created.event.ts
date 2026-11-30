@@ -3,7 +3,6 @@ import type { ETransactionType } from '../enums/transaction-type.enum';
 
 export const TRANSACTION_CREATED_EVENT = 'finance.transaction.created';
 
-/** Publicado pelo contexto Financeiro após registrar uma receita ou despesa. */
 export class TransactionCreatedEvent extends DomainEvent {
     constructor(
         public readonly transactionId: string,

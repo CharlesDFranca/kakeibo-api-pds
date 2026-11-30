@@ -12,7 +12,6 @@ type ListTransfersInput = {
 
 type ListTransfersOutput = TransferDetails[];
 
-/** ECUS10 (passos 1–2): histórico de transferências do usuário. */
 @Injectable()
 export class ListTransfersUseCase implements IBaseUseCase<
     ListTransfersInput,

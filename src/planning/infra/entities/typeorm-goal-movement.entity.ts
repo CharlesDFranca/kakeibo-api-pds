@@ -29,11 +29,9 @@ export class GoalMovementEntity {
     @Column({ type: 'varchar', nullable: true })
     transactionId!: string | null;
 
-    // RN13 – a deposit can be reverted only once (enforced at database level)
     @Column({ type: 'varchar', nullable: true, unique: true })
     revertedDepositId!: string | null;
 
-    // Só o id: o Planning não conhece a infraestrutura do Finance.
     @Column()
     walletId!: string;
 

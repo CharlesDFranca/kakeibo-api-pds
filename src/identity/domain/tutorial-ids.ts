@@ -1,4 +1,3 @@
-/** Tutoriais do front, um por tela. O backend só guarda quais o usuário já viu. */
 export const TUTORIAL_IDS = [
     'dashboard',
     'wallets',

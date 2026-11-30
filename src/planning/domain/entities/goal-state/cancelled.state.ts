@@ -4,7 +4,6 @@ import { GoalAlreadyCancelledError } from '../../errors/goal-already-cancelled.e
 import { GoalMustBeInProgressError } from '../../errors/goal-must-be-in-progress.error';
 import { GoalContext, GoalState } from './goal-state';
 
-/** Meta cancelada: estado final. Nada muda depois do cancelamento. */
 export class CancelledGoalState extends GoalState {
     public readonly status = EGoalStatus.CANCELLED;
 
@@ -17,6 +16,5 @@ export class CancelledGoalState extends GoalState {
     }
 
     public expire(): void {
-        // meta cancelada não expira
     }
 }

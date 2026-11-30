@@ -92,13 +92,6 @@ export class TypeOrmFinanceDashboardQuery implements IFinanceDashboardQuery {
         };
     }
 
-    /**
-     * Efeito de cada movimentação no saldo total (US11). Receita e saldo
-     * inicial somam, despesa subtrai e as movimentações do tipo TRANSFER
-     * seguem o seu sentido (IN soma, OUT subtrai). Assim o saldo da evolução
-     * acompanha o saldo real das carteiras, inclusive aportes e estornos de
-     * metas; as duas pontas de uma transferência entre carteiras se anulam.
-     */
     private static readonly BALANCE_EFFECT_SQL = `
         CASE
             WHEN transaction.type IN (:...positiveTypes) THEN transaction.amount

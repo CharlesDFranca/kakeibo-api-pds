@@ -46,7 +46,6 @@ export class CancelGoalUseCase implements IBaseUseCase<
 
             goal.validateCancellation();
 
-            // RN07 – devolve cada aporte ativo à sua carteira de origem
             const activeDeposits =
                 await goalMovementRepository.findActiveDeposits(goal.id);
 

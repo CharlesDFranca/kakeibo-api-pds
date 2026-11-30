@@ -265,7 +265,7 @@ describe('Goal – estado CANCELADA', () => {
         );
         expect(g.expireIfDeadlineReached()).toBe(false);
 
-        g.expire(); // não ressuscita como expirada
+        g.expire();
         expect(g.isCancelled()).toBe(true);
     });
 

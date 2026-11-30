@@ -13,8 +13,6 @@ import { ETransactionDirection } from '@/finance/domain/enums/transaction-direct
 import { WalletEntity } from './typeorm-wallet.entity';
 import { CategoryEntity } from './typeorm-category.entity';
 
-// Índices dos painéis e listagens (RNF03): filtros por carteira e período,
-// junção por categoria e as "últimas transações".
 @Entity('transactions')
 @Index('IDX_transactions_wallet_date', ['walletId', 'date'])
 @Index('IDX_transactions_category', ['categoryId'])
